@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Mamindza Primary School | Portal + CV (Collen Zwane) with Clickable PDFs & Call Ready</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.5; scroll-behavior: smooth; }
+    
+    /* ========== LANDING SECTION ========== */
+    .landing { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; background: linear-gradient(135deg, #fef9f0 0%, #f0f4f9 100%); overflow: hidden; padding: 2rem; }
+    .landing::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.04"><path fill="%23e67e22" d="M0,0 L800,0 L800,800 L0,800 Z M0,400 L800,200 L800,600 L0,800 Z M200,0 L600,800 M400,0 L800,400 M0,200 L600,800"/><circle cx="400" cy="400" r="150" fill="none" stroke="%23f39c12" stroke-width="8"/></svg>'); background-repeat: repeat; background-size: 140px; pointer-events: none; }
+    .landing-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; text-align: center; }
+    .flag-stripes { display: flex; justify-content: center; gap: 6px; margin-bottom: 2rem; }
+    .stripe { width: 55px; height: 6px; border-radius: 3px; }
+    .stripe-red { background: #DE3831; } .stripe-green { background: #007A4D; } .stripe-yellow { background: #FFB81C; }
+    .stripe-black { background: #000000; } .stripe-blue { background: #0C2E6B; } .stripe-white { background: #FFFFFF; box-shadow: 0 0 0 1px #ddd; }
+    .school-badge { display: inline-block; background: #1a6d5e; color: white; padding: 0.5rem 1.8rem; border-radius: 60px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.8rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.2rem; background: linear-gradient(135deg, #1e466e, #e67e22); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .subhead { font-size: 1.1rem; color: #475569; max-width: 600px; margin: 0 auto 1.5rem; }
+    .quote-card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-radius: 2rem; padding: 2rem; margin: 2rem 0; box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,245,0.6); }
+    .quote-text { font-size: 1.6rem; font-weight: 600; color: #2d3e2b; line-height: 1.4; }
+    .quote-text::before { content: "“"; font-size: 2.5rem; color: #e67e22; margin-right: 6px; vertical-align: middle; }
+    .quote-text::after { content: "”"; font-size: 2.5rem; color: #e67e22; margin-left: 6px; vertical-align: bottom; }
+    .quote-author { margin-top: 1rem; font-weight: 500; color: #7f8c8d; }
+    .btn-portal { background: #1a6d5e; color: white; border: none; padding: 1rem 2.5rem; border-radius: 60px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; gap: 12px; box-shadow: 0 8px 20px rgba(26,109,94,0.3); }
+    .btn-portal:hover { background: #0e5548; transform: translateY(-3px); }
+    .portal-info { margin-top: 2rem; font-size: 0.8rem; color: #5b6e8c; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .portal-info span i { margin-right: 6px; color: #1a6d5e; }
+    
+    /* ========== MANAGEMENT PORTAL ========== */
+    .portal-section { display: none; background: #f0f4f9; padding: 2rem 1.5rem; }
+    .portal-section.active { display: block; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .school-header { background: linear-gradient(135deg, #0b3b2f, #1a6d5e); color: white; border-radius: 32px; padding: 20px 28px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .header-clock { background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); border-radius: 60px; padding: 8px 24px; text-align: center; min-width: 180px; }
+    .live-time { font-size: 1.8rem; font-weight: 700; font-family: monospace; }
+    .contact-details { text-align: right; font-size: 0.75rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .stat-card { background: white; border-radius: 24px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; }
+    .stat-card .number { font-size: 2rem; font-weight: 800; color: #1a6d5e; }
+    .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; margin-bottom: 30px; }
+    .card { background: white; border-radius: 28px; padding: 1.4rem; border: 1px solid #e2eaf1; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 3px solid #1a6d5e; display: flex; align-items: center; gap: 8px; padding-bottom: 8px; }
+    .form-group { margin-bottom: 14px; }
+    label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: #4a627a; display: block; margin-bottom: 4px; }
+    input, textarea { width: 100%; padding: 10px 14px; border: 1px solid #cbdde9; border-radius: 20px; font-size: 0.85rem; }
+    button { background: #1a6d5e; color: white; border: none; padding: 8px 18px; border-radius: 40px; cursor: pointer; font-weight: 600; margin-right: 8px; margin-top: 4px; transition: 0.2s; }
+    .btn-outline { background: transparent; border: 1px solid #1a6d5e; color: #1a6d5e; }
+    .item-list { max-height: 260px; overflow-y: auto; margin-top: 12px; }
+    .list-item { background: #f8fbfe; padding: 10px 12px; border-radius: 20px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e9f0f5; }
+    .grade-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .badge { background: #f59e0b; color: white; border-radius: 40px; padding: 3px 12px; font-size: 0.7rem; display: inline-block; }
+    .trip-alert { background: #fff3e0; border-left: 5px solid #f39c12; padding: 8px 12px; border-radius: 16px; margin: 10px 0; }
+    .icon-btn { background: none; border: none; cursor: pointer; color: #7f8c9a; padding: 0 6px; }
+    .holiday-item { background: #fef7e0; margin-bottom: 8px; padding: 8px 12px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .cv-section { margin-top: 40px; background: white; border-radius: 32px; padding: 1.5rem; border: 1px solid #e2eaf1; }
+    .cv-section h2 { font-size: 1.4rem; margin-bottom: 1rem; border-left: 5px solid #1a6d5e; padding-left: 1rem; }
+    .cv-grid-inner { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; }
+    .cv-card { background: #f9fbfe; border-radius: 24px; padding: 1rem; }
+    .cv-card .profile-name { font-size: 1.5rem; font-weight: 800; color: #1e466e; }
+    .cert-badge { background: #e6f7f2; border-radius: 20px; padding: 0.5rem; margin: 0.5rem 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .skill-tag { background: #e6f7f2; padding: 0.2rem 0.8rem; border-radius: 30px; display: inline-block; margin: 0.2rem; font-size: 0.75rem; }
+    .demo-widget-cv { background: #fef9e3; border-radius: 20px; padding: 1rem; margin-top: 1rem; border-left: 5px solid #f59e0b; }
+    .btn-cv-toggle { background: #f59e0b; margin: 1rem 0; }
+    .pdf-link { cursor: pointer; color: #1a6d5e; text-decoration: underline; font-weight: 500; margin-left: 8px; }
+    .pdf-link:hover { color: #e67e22; }
+    .call-link { text-decoration: none; color: inherit; }
+    .call-link:hover { text-decoration: underline; }
+    footer { text-align: center; margin-top: 36px; font-size: 0.7rem; color: #7f8c9a; }
+    @media (max-width: 850px) { .cv-grid-inner { grid-template-columns: 1fr; } }
+    @media (max-width: 750px) { .school-header { flex-direction: column; text-align: center; } h1 { font-size: 2.2rem; } }
+  </style>
+</head>
+<body>
+  <!-- LANDING PAGE -->
+  <section class="landing" id="landingSection">
+    <div class="landing-content">
+      <div class="flag-stripes"><div class="stripe stripe-red"></div><div class="stripe stripe-green"></div><div class="stripe stripe-yellow"></div><div class="stripe stripe-black"></div><div class="stripe stripe-blue"></div><div class="stripe stripe-white"></div></div>
+      <div class="school-badge"><i class="fas fa-tree"></i> Mamindza Primary School</div>
+      <h1>Empowering Tomorrow's Leaders<br>Through Excellence in Education</h1>
+      <p class="subhead">A Quintile 1 no-fee school dedicated to holistic development, academic achievement, and community upliftment in Mpumalanga.</p>
+      <div class="quote-card">
+        <div class="quote-text">Education is the most powerful weapon which you can use to change the world.</div>
+        <div class="quote-author">— Nelson Mandela</div>
+        <div style="margin-top: 1rem; font-size: 0.85rem; color: #2c5530;"><i class="fas fa-map-marker-alt"></i> Stand 014 127, Msogwaba | EMIS: 800000430 | Circuit: Sikhulile</div>
+      </div>
+      <button class="btn-portal" id="enterPortalBtn"><i class="fas fa-school"></i> Enter Management Portal</button>
+      <div class="portal-info">
+        <span><i class="fas fa-chalkboard-user"></i> Schedule</span> <span><i class="fas fa-calendar-alt"></i> Events</span> <span><i class="fas fa-trophy"></i> Achievements</span>
+        <span><i class="fas fa-chair"></i> Space</span> <span><i class="fas fa-bus"></i> Trips</span> <span><i class="fas fa-cloud-rain"></i> Early Release</span> <span><i class="fas fa-calendar-week"></i> Holidays</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANAGEMENT PORTAL -->
+  <section class="portal-section" id="portalSection">
+    <div class="container">
+      <div class="school-header">
+        <div><h2 style="display: flex; gap: 10px; margin-bottom: 6px;"><i class="fas fa-tree"></i> Mamindza Primary School</h2><p>Stand No: 014 127, Msogwaba, 1215 | EMIS: 800000430 | Circuit: Sikhulile</p><p>Principal: Ms. PN Zwane | Cell: <a href="tel:0763638037" class="call-link" style="color:white; text-decoration:underline;">076 3638 037</a> | Email: prdzwn@yahoo.com</p></div>
+        <div class="header-clock"><div class="live-time" id="liveClockHeader">--:--:--</div><div class="live-date" id="liveDateHeader">--</div></div>
+      </div>
+      <div class="stats-row" id="statsOverview"></div>
+      <div class="dashboard">
+        <!-- Card 1: Schedule + Early Release + Trip -->
+        <div class="card"><h3><i class="fas fa-clock"></i> Daily Schedule & Alerts</h3>
+          <div class="form-group"><label>Start Time</label><input type="time" id="startTimeInput"></div><div class="form-group"><label>Knock-off Time</label><input type="time" id="knockOffInput"></div>
+          <button id="updateTimesBtn">Update Times</button><hr>
+          <div><input type="checkbox" id="earlyReleaseToggle"> <label style="display:inline">🌧️ Weather Early Release (Today)</label></div>
+          <div class="form-group"><label>Early Release Time</label><input type="time" id="earlyReleaseTimeInput"></div><button id="saveEarlyBtn" class="btn-outline">Save Early Release</button><hr>
+          <div><strong><i class="fas fa-bus"></i> School Trip</strong> <span id="tripBadge" class="badge">No active trip</span></div>
+          <div class="form-group"><label>Destination</label><input type="text" id="tripDest"></div><div class="form-group"><label>Date</label><input type="date" id="tripDate"></div>
+          <div class="form-group"><label>Notes</label><textarea id="tripNotes" rows="2"></textarea></div>
+          <button id="saveTripBtn">Save Trip</button><button id="clearTripBtn" class="btn-outline">Clear Trip</button>
+          <div id="tripStatusMsg" class="trip-alert" style="display:none;"></div>
+        </div>
+
+        <!-- Card 2: Events -->
+        <div class="card"><h3><i class="fas fa-calendar-alt"></i> Events & Activities</h3>
+          <div class="form-group"><label>Title</label><input type="text" id="eventTitle"></div><div class="form-group"><label>Date</label><input type="date" id="eventDate"></div>
+          <div class="form-group"><label>Time</label><input type="time" id="eventTime"></div><div class="form-group"><label>Description</label><input type="text" id="eventDesc"></div>
+          <button id="addEventBtn">+ Add Event</button><button id="cancelEditEventBtn" class="btn-outline" style="display:none;">Cancel</button>
+          <div id="eventsList" class="item-list"></div>
+        </div>
+
+        <!-- Card 3: Achievements + Space -->
+        <div class="card"><h3><i class="fas fa-trophy"></i> Achievements</h3>
+          <div class="form-group"><label>Title</label><input type="text" id="achTitle"></div><div class="form-group"><label>Date</label><input type="date" id="achDate"></div>
+          <div class="form-group"><label>Description</label><textarea id="achDesc" rows="2"></textarea></div><button id="addAchievementBtn">+ Add</button>
+          <div id="achievementsList" class="item-list"></div><hr>
+          <h3><i class="fas fa-chair"></i> Space Capacity</h3><div class="grade-grid" id="spaceGrid"></div><button id="updateSpaceBtn">Update Space</button>
+        </div>
+
+        <!-- Card 4: Learners + Quick Stats -->
+        <div class="card"><h3><i class="fas fa-child"></i> Current Learners</h3><div class="grade-grid" id="learnersGrid"></div><button id="updateLearnersBtn">Update Learners</button><hr>
+          <div id="quickOverview" style="background:#f4f9fc; border-radius:20px; padding:12px;"></div><div style="margin-top:12px; font-family:monospace; text-align:center;" id="liveClockSmall">--:--:--</div>
+        </div>
+
+        <!-- Card 5: School Holidays & Term Dates -->
+        <div class="card"><h3><i class="fas fa-calendar-week"></i> School Holidays & Term Dates</h3>
+          <div class="form-group"><label>📅 Current Term</label><input type="text" id="currentTerm" placeholder="e.g., Term 2 (April - June 2026)"></div>
+          <div class="form-group"><label>🔒 School Closes (End of Term)</label><input type="date" id="closingDate"></div>
+          <div class="form-group"><label>🔓 School Reopens (Start of Next Term)</label><input type="date" id="reopenDate"></div>
+          <button id="saveTermDatesBtn" class="btn-outline">Save Term Dates</button>
+          <hr>
+          <div style="display: flex; justify-content: space-between; align-items: center;"><strong><i class="fas fa-list"></i> Public / School Holidays</strong><button id="addHolidayBtn" style="padding:4px 12px; font-size:0.7rem;">+ Add Holiday</button></div>
+          <div id="holidaysList" class="item-list" style="max-height:200px;"></div>
+          <div class="form-group" style="margin-top:12px;"><label>New Holiday Name</label><input type="text" id="newHolidayName" placeholder="e.g., Youth Day"></div>
+          <div class="form-group"><label>Date</label><input type="date" id="newHolidayDate"></div>
+          <button id="confirmAddHolidayBtn" style="background:#f59e0b;">Add to List</button>
+          <div id="holidayMessage" style="font-size:0.7rem; margin-top:8px; color:#1a6d5e;"></div>
+        </div>
+      </div>
+
+      <!-- BUTTON TO VIEW CV / APPLICATION -->
+      <div style="display: flex; justify-content: center; margin: 1rem 0;">
+        <button id="showCvBtn" style="background: #f59e0b; padding: 0.8rem 2rem; font-size: 1rem;"><i class="fas fa-file-alt"></i> 📄 View Applicant CV (Office Admin Support)</button>
+      </div>
+
+      <!-- CV SECTION (initially hidden) with CLICKABLE PDF DOCUMENTS using actual filenames -->
+      <div id="cvSection" style="display: none;">
+        <div class="cv-section">
+          <h2><i class="fas fa-user-circle"></i> Job Application: Office Admin Support</h2>
+          <div class="cv-grid-inner">
+            <div class="cv-card">
+              <div class="profile-name">Collen Mlungisi Zwane</div>
+              <div class="profile-title"><i class="fas fa-user-check"></i> Candidate: Office Administration Support</div>
+              <div class="info-row" style="display: flex; gap: 1rem; margin: 0.5rem 0;"><i class="fas fa-id-card"></i> ID: 910621 5484 086</div>
+              <div class="info-row" style="display: flex; gap: 1rem;"><i class="fas fa-calendar-alt"></i> DOB: 21 June 1991 | South African</div>
+              <div class="info-row" style="display: flex; gap: 1rem;"><i class="fas fa-phone-alt"></i> <a href="tel:+27608057334" class="call-link">(+27) 060 805 7334</a> / <a href="tel:+27788682541" class="call-link">078 868 2541</a></div>
+              <div class="info-row" style="display: flex; gap: 1rem;"><i class="fas fa-envelope"></i> zwanecollenmlungisi@gmail.com</div>
+              <div class="info-row" style="display: flex; gap: 1rem;"><i class="fas fa-home"></i> <strong>377 Kanyamazane, 1214</strong></div>
+              <div class="info-row" style="display: flex; gap: 1rem;"><i class="fas fa-car"></i> Driver’s License: Code 2A (2022–2027)</div>
+              <hr style="margin: 0.8rem 0;">
+              <h3><i class="fas fa-graduation-cap"></i> Education & Certificates</h3>
+              <div><strong>National Senior Certificate (Commerce)</strong><br>Thembleka High School (2011)</div>
+              <div class="cert-badge"><i class="fas fa-certificate"></i> Grade 1-3 Play Based Learning – UNICEF/Cotlands</div>
+              <div class="cert-badge"><i class="fas fa-certificate"></i> Office Administration Introduction – EduCourse</div>
+              <div class="cert-badge"><i class="fas fa-certificate"></i> Caregiver Training Basics</div>
+              <div class="cert-badge"><i class="fas fa-certificate"></i> Policy Formulation & Financial Management (2025)</div>
+              <h3 style="margin-top: 0.8rem;"><i class="fas fa-briefcase"></i> Work Experience</h3>
+              <div><strong>Director – Clear Money Financial Institute</strong> (2020–Current)<br>Office admin, financial records, client communication.</div>
+              <div><strong>Director – Mmandi Global Cleaning Service</strong> (2016–2019)<br>Operations, scheduling, reporting.</div>
+            </div>
+            <div class="cv-card">
+              <h3><i class="fas fa-envelope-open-text"></i> Application Letter</h3>
+              <p>To the Principal & Hiring Committee – Mamindza Primary School</p>
+              <p>I am applying for the <strong>Office Admin Support</strong> position. With my background in office administration, financial management, and proven organisational leadership, I am confident I can contribute to the smooth daily operations of your school.</p>
+              <p>My certificates in Office Administration, Policy Formulation, and Financial Management (2025) align directly with the school’s needs. I have hands-on experience with scheduling, record-keeping, parent communication, and event coordination – all essential for a thriving primary school.</p>
+              <div class="demo-widget-cv">
+                <h4><i class="fas fa-chalkboard-user"></i> Live Demo: Admin Dashboard</h4>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                  <div style="flex:1;"><label>Start time</label><input type="time" id="demoStart" value="07:45"></div>
+                  <div style="flex:1;"><label>Knock-off</label><input type="time" id="demoKnock" value="13:30"></div>
+                </div>
+                <div><input type="checkbox" id="demoEarlyToggle"> <label>🌧️ Weather early release</label> <input type="time" id="demoEarlyTime" value="11:00"></div>
+                <button id="updateDemoBtn" style="margin: 8px 0;">Update Demo Times</button>
+                <div><strong>📅 Events</strong> <button id="demoAddEventBtn" style="background:#f59e0b;">+ Add Event</button></div>
+                <div id="demoEventsList" style="margin-top: 8px;"></div>
+                <div style="margin-top: 8px;"><i class="fas fa-bus"></i> <span id="demoTripStatus">No active trip</span></div>
+              </div>
+              <p style="margin-top: 12px;">Yours faithfully,<br><strong>Collen Mlungisi Zwane</strong></p>
+            </div>
+          </div>
+          <div class="cv-card" style="margin-top: 1rem;">
+            <h3><i class="fas fa-id-card"></i> Supporting Documents (Click to View PDF)</h3>
+            <p style="font-size:0.75rem; color:#555;"><i class="fas fa-info-circle"></i> Ensure the following PDF files are in the same folder as this HTML file:</p>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Matric Certificate (NSC) <a href="matric scan.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> SA ID Copy (9106215484086) <a href="collen zwane id copy.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Driver’s License (Code 2A) <a href="collen zwane drivers.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Play Based Learning Certificate (UNICEF/Cotlands) <a href="tmpO3R4So.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Office Administration Certificate (EduCourse) <a href="Collen-Mlungisi-Course-in-Office-Administration-Office-Administration-Introduction-Certificate-EduCourse.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Caregiver Training Certificate <a href="Collen-Mlungisi-Course-in-Caregiving-Caregiver-Training-Program-Certificate-EduCourse (1).pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Policy Formulation & Implementation (2025) <a href="1971121813CZ.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Financial Management & Budgeting (2025) <a href="7385675218CZ (1).pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+            <div class="cert-badge"><i class="fas fa-file-pdf"></i> Full Curriculum Vitae (CV) <a href="CURRICULUM VITAE of COLLEN ZWANE 2025 cv.pdf" target="_blank" class="pdf-link">📄 View PDF</a></div>
+          </div>
+        </div>
+      </div>
+      <footer><i class="fas fa-database"></i> Mamindza Primary School Management — All data saved locally. Click any PDF link to view the actual document (files must be in same folder). Phone numbers are click-to-call.</footer>
+    </div>
+  </section>
+
+  <script>
+    // ========== SCHOOL PORTAL DATA (FULL FUNCTIONALITY) ==========
+    let schoolData = {
+      emis: "800000430", name: "Mamindza Primary School", principal: "Ms. PN Zwane",
+      startTime: "07:45", knockOffTime: "13:30",
+      earlyRelease: { enabled: false, releaseTime: "11:00" },
+      trip: { onTrip: false, destination: "", date: "", notes: "" },
+      events: [], achievements: [],
+      spaceAvailability: { "Grade R":60,"Grade 1":75,"Grade 2":70,"Grade 3":75,"Grade 4":65,"Grade 5":60,"Grade 6":55,"Grade 7":50 },
+      learnersPresent: { "Grade R":52,"Grade 1":68,"Grade 2":64,"Grade 3":71,"Grade 4":59,"Grade 5":55,"Grade 6":48,"Grade 7":42 },
+      currentTerm: "Term 2 (April - June 2026)",
+      closingDate: "2026-06-26",
+      reopenDate: "2026-07-15",
+      holidays: [
+        { id: "hol1", name: "Freedom Day", date: "2026-04-27" },
+        { id: "hol2", name: "Workers' Day", date: "2026-05-01" },
+        { id: "hol3", name: "Youth Day", date: "2026-06-16" }
+      ]
+    };
+    let editingEventId = null;
+    let portalInitialized = false;
+
+    function initData() {
+      const stored = localStorage.getItem("mamindza_professional");
+      if(stored) {
+        try { const p = JSON.parse(stored); schoolData = { ...schoolData, ...p };
+          if(!schoolData.holidays) schoolData.holidays = [];
+          if(!schoolData.currentTerm) schoolData.currentTerm = "Term 2 (April - June 2026)";
+        } catch(e) {}
+      } else {
+        schoolData.events = [{ id:"ev1", title:"Parent-Teacher Meeting", date:"2026-05-10", time:"14:00", description:"Hall" }];
+        schoolData.achievements = [{ id:"ach1", title:"Eco-Schools Bronze", date:"2025-11-15", description:"Environmental award" }];
+        saveData();
+      }
+      portalInitialized = true;
+    }
+    function saveData() { localStorage.setItem("mamindza_professional", JSON.stringify(schoolData)); }
+    function formatTime12(t) { if(!t) return "--:--"; let [h,m]=t.split(":"); let hr=parseInt(h); let ap=hr>=12?"PM":"AM"; let hr12=hr%12||12; return `${hr12}:${m} ${ap}`; }
+
+    function renderAll() {
+      if(!portalInitialized) return;
+      const totalLearners = Object.values(schoolData.learnersPresent).reduce((a,b)=>a+b,0);
+      const totalSpace = Object.values(schoolData.spaceAvailability).reduce((a,b)=>a+b,0);
+      document.getElementById("statsOverview").innerHTML = `<div class="stat-card"><div class="number">${totalLearners}</div><div class="label">Total Learners</div></div><div class="stat-card"><div class="number">8</div><div class="label">Grades</div></div><div class="stat-card"><div class="number">${totalSpace}</div><div class="label">Capacity</div></div><div class="stat-card"><div class="number">${Math.round((totalLearners/totalSpace)*100)}%</div><div class="label">Occupancy</div></div>`;
+      document.getElementById("startTimeInput").value = schoolData.startTime;
+      document.getElementById("knockOffInput").value = schoolData.knockOffTime;
+      document.getElementById("earlyReleaseToggle").checked = schoolData.earlyRelease.enabled;
+      document.getElementById("earlyReleaseTimeInput").value = schoolData.earlyRelease.releaseTime;
+      document.getElementById("tripDest").value = schoolData.trip.destination||"";
+      document.getElementById("tripDate").value = schoolData.trip.date||"";
+      document.getElementById("tripNotes").value = schoolData.trip.notes||"";
+      const tripActive = !!schoolData.trip.destination;
+      document.getElementById("tripBadge").innerText = tripActive ? "🚌 ON TRIP" : "No active trip";
+      document.getElementById("tripBadge").style.background = tripActive ? "#ea580c" : "#475569";
+      const tripDiv = document.getElementById("tripStatusMsg");
+      if(tripActive) { tripDiv.style.display="block"; tripDiv.innerHTML = `<i class="fas fa-bus"></i> Trip to ${schoolData.trip.destination} on ${schoolData.trip.date||'TBD'}. ${schoolData.trip.notes||''}`; }
+      else tripDiv.style.display="none";
+      const evContainer = document.getElementById("eventsList");
+      if(!schoolData.events.length) evContainer.innerHTML='<div class="list-item">📭 No events</div>';
+      else evContainer.innerHTML = schoolData.events.map(ev => `<div class="list-item" data-id="${ev.id}"><div><strong>📅 ${ev.title}</strong><br><small>${ev.date||''} ${ev.time||''}</small><br>${ev.description||''}</div><div><button class="icon-btn edit-event" data-id="${ev.id}"><i class="fas fa-edit"></i></button><button class="icon-btn delete-event" data-id="${ev.id}"><i class="fas fa-trash"></i></button></div></div>`).join('');
+      const achContainer = document.getElementById("achievementsList");
+      if(!schoolData.achievements.length) achContainer.innerHTML='<div class="list-item">✨ No achievements</div>';
+      else achContainer.innerHTML = schoolData.achievements.map(a => `<div class="list-item"><div><strong>🏆 ${a.title}</strong> <small>${a.date}</small><br>${a.description}</div><button class="icon-btn delete-ach" data-id="${a.id}"><i class="fas fa-trash-alt"></i></button></div>`).join('');
+      const grades = Object.keys(schoolData.spaceAvailability);
+      document.getElementById("spaceGrid").innerHTML = grades.map(g => `<div><label>${g}</label><input type="number" id="space_${g.replace(/ /g,'_')}" value="${schoolData.spaceAvailability[g]}"></div>`).join('');
+      document.getElementById("learnersGrid").innerHTML = grades.map(g => `<div><label>${g}</label><input type="number" id="learners_${g.replace(/ /g,'_')}" value="${schoolData.learnersPresent[g]}"></div>`).join('');
+      document.getElementById("quickOverview").innerHTML = `<i class="fas fa-calendar-week"></i> Events: ${schoolData.events.length} | Achievements: ${schoolData.achievements.length}<br><i class="fas fa-clock"></i> School day: ${formatTime12(schoolData.startTime)} – ${formatTime12(schoolData.knockOffTime)}<br>${schoolData.earlyRelease.enabled ? `<i class="fas fa-cloud-rain"></i> EARLY RELEASE today at ${formatTime12(schoolData.earlyRelease.releaseTime)}` : ''}`;
+      document.getElementById("currentTerm").value = schoolData.currentTerm || "";
+      document.getElementById("closingDate").value = schoolData.closingDate || "";
+      document.getElementById("reopenDate").value = schoolData.reopenDate || "";
+      const holList = document.getElementById("holidaysList");
+      if(!schoolData.holidays.length) holList.innerHTML = '<div class="list-item">📅 No holidays added yet</div>';
+      else holList.innerHTML = schoolData.holidays.map(h => `<div class="holiday-item" data-id="${h.id}"><span><i class="fas fa-calendar-day"></i> <strong>${h.name}</strong> (${h.date})</span><button class="icon-btn delete-holiday" data-id="${h.id}"><i class="fas fa-trash"></i></button></div>`).join('');
+      attachDynamicEvents();
+    }
+    function attachDynamicEvents() {
+      document.querySelectorAll('.delete-event').forEach(btn => btn.addEventListener('click', () => { schoolData.events = schoolData.events.filter(ev => ev.id !== btn.getAttribute('data-id')); saveData(); renderAll(); }));
+      document.querySelectorAll('.edit-event').forEach(btn => btn.addEventListener('click', () => { const ev = schoolData.events.find(e => e.id === btn.getAttribute('data-id')); if(ev){ document.getElementById("eventTitle").value = ev.title; document.getElementById("eventDate").value = ev.date||""; document.getElementById("eventTime").value = ev.time||""; document.getElementById("eventDesc").value = ev.description||""; editingEventId = ev.id; document.getElementById("addEventBtn").innerHTML = "✏️ Update Event"; document.getElementById("cancelEditEventBtn").style.display = "inline-block"; } }));
+      document.querySelectorAll('.delete-ach').forEach(btn => btn.addEventListener('click', () => { schoolData.achievements = schoolData.achievements.filter(a => a.id !== btn.getAttribute('data-id')); saveData(); renderAll(); }));
+      document.querySelectorAll('.delete-holiday').forEach(btn => btn.addEventListener('click', () => { schoolData.holidays = schoolData.holidays.filter(h => h.id !== btn.getAttribute('data-id')); saveData(); renderAll(); }));
+    }
+    function updateTimes() { schoolData.startTime = document.getElementById("startTimeInput").value; schoolData.knockOffTime = document.getElementById("knockOffInput").value; saveData(); renderAll(); alert("Times updated"); }
+    function saveEarlyRelease() { schoolData.earlyRelease = { enabled: document.getElementById("earlyReleaseToggle").checked, releaseTime: document.getElementById("earlyReleaseTimeInput").value }; saveData(); renderAll(); alert("Early release saved"); }
+    function saveTrip() { schoolData.trip = { onTrip: true, destination: document.getElementById("tripDest").value, date: document.getElementById("tripDate").value, notes: document.getElementById("tripNotes").value }; saveData(); renderAll(); alert("Trip saved"); }
+    function clearTrip() { schoolData.trip = { onTrip: false, destination: "", date: "", notes: "" }; saveData(); renderAll(); alert("Trip cleared"); }
+    function addOrUpdateEvent() { let title = document.getElementById("eventTitle").value.trim(); if(!title) return; const newEvent = { id: editingEventId || Date.now().toString(), title, date: document.getElementById("eventDate").value, time: document.getElementById("eventTime").value, description: document.getElementById("eventDesc").value }; if(editingEventId) { const idx = schoolData.events.findIndex(e => e.id === editingEventId); if(idx !== -1) schoolData.events[idx] = newEvent; editingEventId = null; document.getElementById("addEventBtn").innerHTML = "+ Add Event"; document.getElementById("cancelEditEventBtn").style.display = "none"; } else schoolData.events.push(newEvent); saveData(); renderAll(); clearEventForm(); }
+    function cancelEditEvent() { editingEventId = null; document.getElementById("addEventBtn").innerHTML = "+ Add Event"; document.getElementById("cancelEditEventBtn").style.display = "none"; clearEventForm(); }
+    function clearEventForm() { document.getElementById("eventTitle").value = ""; document.getElementById("eventDate").value = ""; document.getElementById("eventTime").value = ""; document.getElementById("eventDesc").value = ""; }
+    function addAchievement() { let title = document.getElementById("achTitle").value.trim(); if(!title) return; schoolData.achievements.push({ id: Date.now().toString(), title, date: document.getElementById("achDate").value, description: document.getElementById("achDesc").value }); saveData(); renderAll(); document.getElementById("achTitle").value = ""; document.getElementById("achDate").value = ""; document.getElementById("achDesc").value = ""; }
+    function updateSpace() { const grades = Object.keys(schoolData.spaceAvailability); for(let g of grades) { let val = parseInt(document.getElementById(`space_${g.replace(/ /g,'_')}`).value); if(!isNaN(val)) schoolData.spaceAvailability[g] = val; } saveData(); renderAll(); alert("Space updated"); }
+    function updateLearners() { const grades = Object.keys(schoolData.learnersPresent); for(let g of grades) { let val = parseInt(document.getElementById(`learners_${g.replace(/ /g,'_')}`).value); if(!isNaN(val)) schoolData.learnersPresent[g] = val; } saveData(); renderAll(); alert("Learners updated"); }
+    function saveTermDates() { schoolData.currentTerm = document.getElementById("currentTerm").value; schoolData.closingDate = document.getElementById("closingDate").value; schoolData.reopenDate = document.getElementById("reopenDate").value; saveData(); renderAll(); alert("Term dates saved"); }
+    function addHoliday() { let name = document.getElementById("newHolidayName").value.trim(); let date = document.getElementById("newHolidayDate").value; if(!name || !date) { alert("Please enter holiday name and date"); return; } schoolData.holidays.push({ id: Date.now().toString(), name, date }); saveData(); renderAll(); document.getElementById("newHolidayName").value = ""; document.getElementById("newHolidayDate").value = ""; document.getElementById("holidayMessage").innerText = `✅ ${name} added.`; setTimeout(()=>document.getElementById("holidayMessage").innerText="",2000); }
+    function startClocks() { const update = () => { const now = new Date(); const timeStr = now.toLocaleTimeString('en-ZA', { hour:'2-digit', minute:'2-digit', second:'2-digit' }); const dateStr = now.toLocaleDateString('en-ZA', { weekday:'long', year:'numeric', month:'long', day:'numeric' }); if(document.getElementById("liveClockHeader")) document.getElementById("liveClockHeader").innerText = timeStr; if(document.getElementById("liveDateHeader")) document.getElementById("liveDateHeader").innerText = dateStr; if(document.getElementById("liveClockSmall")) document.getElementById("liveClockSmall").innerText = timeStr; }; update(); setInterval(update,1000); }
+
+    document.getElementById("enterPortalBtn").addEventListener("click", () => {
+      document.getElementById("landingSection").style.display = "none";
+      document.getElementById("portalSection").classList.add("active");
+      initData(); renderAll(); startClocks();
+    });
+    document.addEventListener('click', (e) => {
+      if(e.target.id === 'updateTimesBtn') updateTimes();
+      if(e.target.id === 'saveEarlyBtn') saveEarlyRelease();
+      if(e.target.id === 'saveTripBtn') saveTrip();
+      if(e.target.id === 'clearTripBtn') clearTrip();
+      if(e.target.id === 'addEventBtn') addOrUpdateEvent();
+      if(e.target.id === 'cancelEditEventBtn') cancelEditEvent();
+      if(e.target.id === 'addAchievementBtn') addAchievement();
+      if(e.target.id === 'updateSpaceBtn') updateSpace();
+      if(e.target.id === 'updateLearnersBtn') updateLearners();
+      if(e.target.id === 'saveTermDatesBtn') saveTermDates();
+      if(e.target.id === 'addHolidayBtn') { document.getElementById("newHolidayName").focus(); }
+      if(e.target.id === 'confirmAddHolidayBtn') addHoliday();
+      if(e.target.id === 'showCvBtn') {
+        const cvDiv = document.getElementById("cvSection");
+        if(cvDiv.style.display === "none") { cvDiv.style.display = "block"; e.target.innerText = "🙈 Hide CV"; } 
+        else { cvDiv.style.display = "none"; e.target.innerText = "📄 View Applicant CV (Office Admin Support)"; }
+      }
+    });
+    // CV demo widget scripts
+    let demoEvents = [{ id:"d1", title:"Staff Meeting", date:"2026-04-18", time:"14:00" }];
+    function renderDemoEventsCV() {
+      const container = document.getElementById("demoEventsList");
+      if(!container) return;
+      if(demoEvents.length===0) { container.innerHTML='<div>📭 No events</div>'; return; }
+      container.innerHTML = demoEvents.map(ev => `<div class="event-item" style="background:white; margin-bottom:4px;"><span><strong>${ev.title}</strong><br><small>${ev.date} at ${ev.time}</small></span><button class="delete-demo-cv" data-id="${ev.id}" style="background:#cbd5e1; border:none; border-radius:20px; padding:2px 8px;">🗑️</button></div>`).join('');
+      document.querySelectorAll('.delete-demo-cv').forEach(btn => btn.addEventListener('click', () => { demoEvents = demoEvents.filter(ev => ev.id !== btn.getAttribute('data-id')); renderDemoEventsCV(); }));
+    }
+    function addDemoEventCV() {
+      let title = prompt("Event title:"); if(!title) return;
+      let date = prompt("Date (YYYY-MM-DD):", new Date().toISOString().slice(0,10));
+      let time = prompt("Time (HH:MM):", "14:00");
+      if(date && title) { demoEvents.push({ id: Date.now().toString(), title, date, time }); renderDemoEventsCV(); }
+    }
+    document.getElementById("demoAddEventBtn")?.addEventListener("click", addDemoEventCV);
+    document.getElementById("updateDemoBtn")?.addEventListener("click", () => {
+      alert("Demo times updated (simulation)");
+      let tripDest = prompt("Set school trip destination (or cancel):", "");
+      if(tripDest && tripDest.trim()) document.getElementById("demoTripStatus").innerHTML = `<i class="fas fa-bus"></i> Trip active: ${tripDest}`;
+      else document.getElementById("demoTripStatus").innerHTML = "No active trip";
+    });
+    renderDemoEventsCV();
+  </script>
+</body>
+</html>
